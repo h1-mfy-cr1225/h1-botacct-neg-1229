@@ -1,0 +1,17 @@
+queue_rules:
+  - name: draft
+    draft_bot_account: lobshsu0111-lgtm
+    merge_method: merge
+    queue_conditions:
+      - base=main
+      - head~=^d-
+    merge_conditions:
+      - check-success=h1-gate
+  - name: merge
+    merge_bot_account: lobshsu0111-lgtm
+    merge_method: merge
+    queue_conditions:
+      - base=main
+      - head~=^m-
+    merge_conditions:
+      - check-success=h1-gate
